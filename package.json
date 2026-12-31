@@ -1,0 +1,13 @@
+{
+  "name": "smeta-sverka",
+  "version": "0.1.0",
+  "description": "Сравнение двух строительных смет или ведомостей объёмов в браузере",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/build.js --check"
+  }
+}
