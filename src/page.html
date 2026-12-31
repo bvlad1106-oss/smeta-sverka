@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fb">
+<meta name="description" content="Сравните объёмы и стоимость работ в двух сметах. Загрузите Excel, CSV или вставьте строки из таблицы. Файлы обрабатываются на устройстве.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>СметаСверка · Сравнение смет</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%232d53dc'/%3E%3Cpath d='M6 13 18 6l12 7-12 7zM6 19l12 7 12-7M6 25l12 7 12-7' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg aria-hidden="true" class="svg-defs" xmlns="http://www.w3.org/2000/svg">
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.2Q12 12.5 12 14m0 3h.01"/></symbol>
+<symbol id="i-file" viewBox="0 0 24 24"><path d="M13.5 2.5H6A2 2 0 0 0 4 4.5v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zm0 0v6H20M8 13h8m-8 4h8"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M10 9v12"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="i-swap" viewBox="0 0 24 24"><path d="M4 8h16l-4-4M20 16H4l4 4"/></symbol>
+<symbol id="i-cross" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5Q8 2 2 4v15q6-2 10 1 4-3 10-1V4q-6-2-10 1v15"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 16 16 4q2-2 4 0t0 4L8 20l-5 1zM14 6l4 4"/></symbol>
+<symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-sort" viewBox="0 0 24 24"><path d="m7 9 5-5 5 5m-10 6 5 5 5-5"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8 12l3 3 5-6"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><path d="M10 4a2.3 2.3 0 0 1 4 0l8 14a2 2 0 0 1-2 3H4a2 2 0 0 1-2-3zM12 9v5m0 3h.01"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4q0-2-2-2H5Q3 2 3 4v10q0 2 2 2"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 8 10-5 10 5-10 5zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+</svg>
+<header><div class="wrap head">
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 38 38" width="36" height="36" fill="none">
+    <path d="M2 25.5 19 35l17-9.5-5-2.8-12 6.7L7 22.7z" fill="#2044bd"/>
+    <path d="M2 18.5 19 28l17-9.5-5-2.8-12 6.7L7 15.7z" fill="#5677f8"/>
+    <path d="M2 11.6 19 2l17 9.6L19 21z" fill="#3057ef"/>
+    <path d="m13.5 11 4.2 2.6 7.6-4.9" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>Смета<span>Сверка</span></div>
+  <div class="actions"><button id="template" class="text-btn" aria-label="Скачать шаблон Excel"><svg><use href="#i-download"/></svg><span>Шаблон Excel</span></button>
+  <button id="help" class="text-btn" aria-label="Как пользоваться"><svg><use href="#i-help"/></svg><span>Как пользоваться</span></button></div>
+</div></header>
+<main class="wrap">
+  <div class="title-row">
+    <div><h1>Сравнение смет</h1><div id="subtitle"></div></div>
+    <button class="primary" id="start"><svg><use href="#i-upload"/></svg>Загрузить сметы</button>
+  </div>
+  <section class="summary" aria-label="Итоги по всем позициям">
+    <div id="a" class="summary-card"></div>
+    <div id="b" class="summary-card"></div>
+    <button class="icon swap" id="swap" title="Поменять сметы местами" aria-label="Поменять сметы местами"><svg><use href="#i-swap"/></svg></button>
+    <div class="summary-card dark">
+      <svg class="blueprint" viewBox="0 0 218 168" aria-hidden="true" fill="none">
+        <g stroke="currentColor" stroke-width=".8">
+          <path d="M7 72 133 8l98 49M4 86l140 72 100-53M46 9v150M191 1v173M140 1v176M211 0v170M0 113l198-99M0 138l216-108" opacity=".36" stroke-dasharray="4 3"/>
+          <path d="m46 71 94-48 83 42-96 48zM46 71v11l81 42V113m0 11 96-48V65M46 93l81 42 95-48M46 104l81 42 95-48M46 93v11m81 31v11M46 114l81 43 95-48M46 125l81 43 95-48M46 114v11m81 32v11"/>
+          <path d="m56 71 84-43 73 37-86 43zM114 42l72 37m-100-23 42 21-30 16m30-16 30-13m-11 34-28-15m35-48-28 14M165 87l-22-12m27-5 28-14M73 80l32-16M166 90V65l35-17v24M155 97v-7m12 2v-9M68 97v-9m6 11v-8M79 102v-9"/>
+          <path d="M26 63 139 5l79 41M27 58v10M133 2l12 6M127 102v72M30 71l100 52m-90-12 1-52" stroke-width="1.2" opacity=".65"/>
+        </g>
+      </svg>
+      <div id="overall"></div>
+    </div>
+  </section>
+  <div id="warning" hidden></div>
+  <section class="panel" aria-labelledby="positions">
+    <div class="panel-heading">
+      <h2 id="positions">Позиции сметы</h2>
+      <div class="actions">
+        <label class="search"><svg><use href="#i-search"/></svg><input id="query" type="search" aria-label="Поиск по названию или шифру" placeholder="Название или шифр"></label>
+        <button id="settings" class="icon" title="Сопоставление и сортировка" aria-label="Сопоставление и сортировка"><svg><use href="#i-settings"/></svg></button>
+        <button id="export" title="Выгрузить все позиции в Excel"><svg class="excel" viewBox="0 0 24 24" aria-hidden="true"><path fill="#17834f" d="M8 2h13v20H8z"/><path fill="#38a470" d="M14 2h7v10h-7z"/><path fill="#0c663b" d="M1 6h14v13H1z"/><path d="m5.5 9 5 7m0-7-5 7" fill="none" stroke="#fff" stroke-width="1.7"/></svg>В Excel</button>
+      </div>
+    </div>
+    <div id="filters" aria-label="Фильтр по статусу" role="group"></div>
+    <div id="results"></div>
+    <div class="panel-foot"><span id="counter" aria-live="polite"></span><div id="pages"></div></div>
+  </section>
+  <footer>
+    <div><svg><use href="#i-shield"/></svg>Сметы обрабатываются на устройстве</div>
+    <button class="text-btn" id="demo">Открыть пример</button>
+    <span>СметаСверка · 0.1.0</span>
+  </footer>
+</main>
+<dialog id="modal" aria-labelledby="modal-heading">
+  <div class="modal-top"><h2 id="modal-heading"></h2><button class="icon plain" id="close" aria-label="Закрыть"><svg><use href="#i-cross"/></svg></button></div>
+  <div id="content"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<noscript>Для сравнения смет включите JavaScript в браузере.</noscript>
+<script>/*CODE*/</script>
+</body>
+</html>
